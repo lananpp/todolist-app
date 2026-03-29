@@ -1,50 +1,51 @@
-# Welcome to your Expo app 👋
+# 📱 Lista de Tarefas (To-Do List)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Este é um aplicativo simples de lista de tarefas desenvolvido com React Native utilizando Expo.
 
-## Get started
+## ✨ Funcionalidades
 
-1. Install dependencies
+* Adicionar novas tarefas
+* Visualizar a lista de tarefas
+* Marcar tarefas como concluídas (texto riscado)
+* Remover tarefas da lista
 
-   ```bash
-   npm install
-   ```
+## 🛠️ Tecnologias utilizadas
 
-2. Start the app
+* React Native
+* Expo
+* JavaScript / TypeScript
 
-   ```bash
-   npx expo start
-   ```
+## 🚀 Como executar o projeto
 
-In the output, you'll find options to open the app in a
+1. Clone este repositório ou baixe os arquivos:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+git clone <link-do-repositorio>
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Acesse a pasta do projeto:
 
-## Learn more
+```
+cd todolist-app
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+3. Instale as dependências:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```
+npm install
+```
 
-## Join the community
+4. Execute o projeto:
 
-Join our community of developers creating universal apps.
+```
+npx expo start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+5. Abra no celular:
+
+* Instale o aplicativo **Expo Go**
+* Escaneie o QR Code exibido no terminal ou navegador
+
+## 📌 Observações
+
+Este projeto foi desenvolvido para fins acadêmicos na disciplina de Desenvolvimento de Aplicações Móveis.

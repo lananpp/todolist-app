@@ -1,98 +1,147 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { useState } from 'react';
+import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+export default function Index() {
+  const [tarefa, setTarefa] = useState('');
+  const [lista, setLista] = useState<any[]>([]);
 
-export default function HomeScreen() {
+  function adicionarTarefa() {
+    if (tarefa.trim() === '') return;
+
+    setLista([
+      ...lista,
+      { id: Date.now().toString(), texto: tarefa, concluida: false }
+    ]);
+    setTarefa('');
+  }
+
+  function marcarConcluida(id: string) {
+    const novaLista = lista.map(item => {
+      if (item.id === id) {
+        return { ...item, concluida: !item.concluida };
+      }
+      return item;
+    });
+
+    setLista(novaLista);
+  }
+
+  function removerTarefa(id: string) {
+    const novaLista = lista.filter(item => item.id !== id);
+    setLista(novaLista);
+  }
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.container}>
+      <Text style={styles.titulo}>✨ Lista de Tarefas</Text>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <View style={styles.inputContainer}>
+        <TextInput
+          style={styles.input}
+          placeholder="Digite uma tarefa..."
+          placeholderTextColor="#aaa"
+          value={tarefa}
+          onChangeText={setTarefa}
+        />
+
+        <TouchableOpacity style={styles.botao} onPress={adicionarTarefa}>
+          <Text style={styles.botaoTexto}>+</Text>
+        </TouchableOpacity>
+      </View>
+
+      <FlatList
+        data={lista}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View style={styles.card}>
+            <TouchableOpacity
+              style={{ flex: 1 }}
+              onPress={() => marcarConcluida(item.id)}
+            >
+              <Text style={[styles.item, item.concluida && styles.concluida]}>
+                {item.texto}
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity onPress={() => removerTarefa(item.id)}>
+              <Text style={styles.excluir}>❌</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
+  container: {
+    flex: 1,
+    padding: 20,
+    marginTop: 40,
+    backgroundColor: '#121212',
+  },
+
+  titulo: {
+    fontSize: 26,
+    marginBottom: 20,
+    fontWeight: 'bold',
+    color: '#DB7093',
+    textAlign: 'center',
+  },
+
+  inputContainer: {
+    flexDirection: 'row',
+    marginBottom: 20,
+  },
+
+  input: {
+    flex: 1,
+    backgroundColor: '#1e1e1e',
+    padding: 12,
+    borderRadius: 10,
+    color: '#fff',
+    borderWidth: 1,
+    borderColor: '#DB7093',
+  },
+
+  botao: {
+    marginLeft: 10,
+    backgroundColor: '#DB7093',
+    borderRadius: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: 50,
+  },
+
+  botaoTexto: {
+    color: '#fff',
+    fontSize: 24,
+    fontWeight: 'bold',
+  },
+
+  card: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    justifyContent: 'space-between',
+    backgroundColor: '#1e1e1e',
+    padding: 15,
+    borderRadius: 10,
+    marginBottom: 10,
+    borderLeftWidth: 4,
+    borderLeftColor: '#DB7093',
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  item: {
+    fontSize: 16,
+    color: '#fff',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  concluida: {
+    textDecorationLine: 'line-through',
+    color: '#888',
+  },
+
+  excluir: {
+    fontSize: 18,
   },
 });
