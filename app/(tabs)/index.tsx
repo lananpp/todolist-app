@@ -1,9 +1,47 @@
-import { useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useEffect, useState } from 'react';
 import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+
+type Tarefa = {
+  id: string;
+  texto: string;
+  concluida: boolean;
+};
 
 export default function Index() {
   const [tarefa, setTarefa] = useState('');
-  const [lista, setLista] = useState<any[]>([]);
+  const [lista, setLista] = useState<Tarefa[]>([]);
+
+  // 🔹 SALVAR
+  async function salvarTarefas(lista: Tarefa[]) {
+    try {
+      await AsyncStorage.setItem('tarefas', JSON.stringify(lista));
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  // 🔹 CARREGAR
+  async function carregarTarefas() {
+    try {
+      const dados = await AsyncStorage.getItem('tarefas');
+      if (dados) {
+        setLista(JSON.parse(dados));
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  // 🔹 carregar ao abrir
+  useEffect(() => {
+    carregarTarefas();
+  }, []);
+
+  // 🔹 salvar sempre que mudar
+  useEffect(() => {
+    salvarTarefas(lista);
+  }, [lista]);
 
   function adicionarTarefa() {
     if (tarefa.trim() === '') return;
@@ -16,13 +54,9 @@ export default function Index() {
   }
 
   function marcarConcluida(id: string) {
-    const novaLista = lista.map(item => {
-      if (item.id === id) {
-        return { ...item, concluida: !item.concluida };
-      }
-      return item;
-    });
-
+    const novaLista = lista.map(item =>
+      item.id === id ? { ...item, concluida: !item.concluida } : item
+    );
     setLista(novaLista);
   }
 
